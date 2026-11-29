@@ -29,9 +29,11 @@ Checked by Juan on the built zips, 2026-11-29: "everything seems fine".
 
 - [x] `cws-publish cplloghlcgkjkogmbehmkhlleopnfogc ~/Downloads/x-dim-mode-2.0.0.zip`
       Submitted 2026-11-29: 2.0.0 is PENDING_REVIEW, 1.8.4 still live at 100%.
-      The listing below was NOT updated first: the dashboard asked for a Google
-      re-login. If the dashboard locks the listing while a review is pending,
-      do these once 2.0.0 is approved (a listing-only change is its own review).
+      The listing below is NOT updated yet and has to be done by hand: Chrome
+      refuses to let any extension script the Web Store dashboard ("The
+      extensions gallery cannot be scripted"), and it does not load in the
+      Claude app's own browser. If the dashboard locks the listing while the
+      review is pending, do these once 2.0.0 is approved.
 - [ ] Paste the detailed description from `store/chrome-listing.md`, and the 10
       localized ones from `store/cws-descriptions/` (four new Extras lines each)
 - [ ] Leave the short description alone: it comes from `extDescription`
@@ -41,13 +43,15 @@ Checked by Juan on the built zips, 2026-11-29: "everything seems fine".
 
 ## Firefox (AMO)
 
-Not submitted yet (2026-11-29): no `WEB_EXT_API_KEY` on this Mac and the AMO
-developer hub asked for a Mozilla login.
+Done 2026-11-29, in the AMO developer hub through Chrome.
 
-- [ ] Upload `x-dim-mode-firefox-2.0.0.zip`
-- [ ] Release notes: `store/release-notes-2.0.0.txt`
-- [ ] Reviewer notes: `store/amo-listing.md` (now mentions the theme cookie)
-- [ ] Description from `store/amo-listing.md`; new screenshots
+- [x] Uploaded `x-dim-mode-firefox-2.0.0.zip`: validated with 0 errors and
+      0 warnings, Android compatibility locked on by the manifest
+- [x] Release notes and reviewer notes (checked by field name, not label: the
+      two textareas are still mislabelled)
+- [x] Source code question: No
+- [x] Description from `store/amo-listing.md`; the three old screenshots
+      replaced by the five new ones
 
 ## Safari (Mac App Store) — not ready
 
