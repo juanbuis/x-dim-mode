@@ -85,7 +85,8 @@ of x.com were taken (they are not in git).
 
 ## After release
 
-- [ ] Site: merge the `release/2.0-changelog` branch in `x-dim-mode-site` and deploy
+- [x] Site: merge the `release/2.0-changelog` branch in `x-dim-mode-site` and deploy
+  Done 2026-11-30: merged to the site's main and deployed; xdim.app's changelog lists 2.0.0.
 - [x] Site: three guides and `/llms.txt` are live on xdim.app (2026-11-29),
       merged to main. Search Console: sitemap submitted for the first time
       (read, 6 pages) and indexing requested for `/guides` and the three guides.
