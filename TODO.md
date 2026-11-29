@@ -28,12 +28,13 @@ Checked by Juan on the built zips, 2026-11-29: "everything seems fine".
 ## Chrome Web Store
 
 - [x] `cws-publish cplloghlcgkjkogmbehmkhlleopnfogc ~/Downloads/x-dim-mode-2.0.0.zip`
-      Submitted 2026-11-29: 2.0.0 is PENDING_REVIEW, 1.8.4 still live at 100%.
+      Submitted 2026-11-29 and approved the same evening: 2.0.0 is PUBLISHED
+      at 100%. AMO shows 2.0.0 as the current version too.
       The listing below is NOT updated yet and has to be done by hand: Chrome
       refuses to let any extension script the Web Store dashboard ("The
       extensions gallery cannot be scripted"), and it does not load in the
-      Claude app's own browser. If the dashboard locks the listing while the
-      review is pending, do these once 2.0.0 is approved.
+      Claude app's own browser. Nothing is pending now, so the listing is
+      free to edit.
 - [ ] Paste the detailed description from `store/chrome-listing.md`, and the 10
       localized ones from `store/cws-descriptions/` (four new Extras lines each)
 - [ ] Leave the short description alone: it comes from `extDescription`
