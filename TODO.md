@@ -27,8 +27,11 @@ Checked by Juan on the built zips, 2026-11-29: "everything seems fine".
 
 ## Chrome Web Store
 
-- [ ] `cws-publish cplloghlcgkjkogmbehmkhlleopnfogc ~/Downloads/x-dim-mode-2.0.0.zip`
-      (uploads and submits for review)
+- [x] `cws-publish cplloghlcgkjkogmbehmkhlleopnfogc ~/Downloads/x-dim-mode-2.0.0.zip`
+      Submitted 2026-11-29: 2.0.0 is PENDING_REVIEW, 1.8.4 still live at 100%.
+      The listing below was NOT updated first: the dashboard asked for a Google
+      re-login. If the dashboard locks the listing while a review is pending,
+      do these once 2.0.0 is approved (a listing-only change is its own review).
 - [ ] Paste the detailed description from `store/chrome-listing.md`, and the 10
       localized ones from `store/cws-descriptions/` (four new Extras lines each)
 - [ ] Leave the short description alone: it comes from `extDescription`
@@ -37,6 +40,9 @@ Checked by Juan on the built zips, 2026-11-29: "everything seems fine".
 - [ ] Upload the new screenshots
 
 ## Firefox (AMO)
+
+Not submitted yet (2026-11-29): no `WEB_EXT_API_KEY` on this Mac and the AMO
+developer hub asked for a Mozilla login.
 
 - [ ] Upload `x-dim-mode-firefox-2.0.0.zip`
 - [ ] Release notes: `store/release-notes-2.0.0.txt`
@@ -75,6 +81,9 @@ of x.com were taken (they are not in git).
 ## After release
 
 - [ ] Site: merge the `release/2.0-changelog` branch in `x-dim-mode-site` and deploy
+- [ ] Site: the `guides` branch (three guides, `/llms.txt`) is pushed and has a
+      Vercel preview; deploy it, merge it to main, then request indexing for
+      the four new URLs in Search Console
 - [ ] Reply to the person who asked for button colors
 - [ ] Link the uninstall form to a Sheet, so reasons can be read by date
 
