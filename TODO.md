@@ -13,14 +13,16 @@ pending). 2.0.0 is prepared and **not submitted**.
 
 ## Before submitting
 
-- [ ] Load the **built zip** unpacked (not the source tree) and click through:
+Checked by Juan on the built zips, 2026-11-29: "everything seems fine".
+
+- [x] Load the **built zip** unpacked (not the source tree) and click through:
       popup, Extras with the info icons, Sidebar page, welcome screen
       (`?reason=install`) and 2.0 screen (`?reason=update`)
-- [ ] Fresh-install first run: remove and re-add, open x.com with X set to
+- [x] Fresh-install first run: remove and re-add, open x.com with X set to
       Light. X should turn Dim by itself. Also checks the pin hint.
 - [ ] Old X design: if X serves it, check the Extras and that switching Dim on
       from Light works (it reloads the tab once there)
-- [ ] Firefox: load the Firefox zip in about:debugging and repeat the first two
+- [x] Firefox: load the Firefox zip in about:debugging and repeat the first two
 - [x] New screenshots: `store/screenshots/` (see below)
 
 ## Chrome Web Store
