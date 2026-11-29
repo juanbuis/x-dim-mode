@@ -81,9 +81,11 @@ of x.com were taken (they are not in git).
 ## After release
 
 - [ ] Site: merge the `release/2.0-changelog` branch in `x-dim-mode-site` and deploy
-- [ ] Site: the `guides` branch (three guides, `/llms.txt`) is pushed and has a
-      Vercel preview; deploy it, merge it to main, then request indexing for
-      the four new URLs in Search Console
+- [x] Site: three guides and `/llms.txt` are live on xdim.app (2026-11-29),
+      merged to main. Search Console: sitemap submitted for the first time
+      (read, 6 pages) and indexing requested for `/guides` and the three guides.
+- [ ] Site: check Search Console in a week or two for whether the guides were
+      indexed and which queries they pick up
 - [ ] Reply to the person who asked for button colors
 - [ ] Link the uninstall form to a Sheet, so reasons can be read by date
 
