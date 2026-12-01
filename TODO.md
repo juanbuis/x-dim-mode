@@ -92,10 +92,17 @@ of x.com were taken (they are not in git).
 - [ ] Site: `www.xdim.app` does not resolve. It is added to the Vercel project
       as a 308 redirect to xdim.app; what is missing is the DNS record at
       Spaceship: CNAME `www` -> `8496c491b70a4262.vercel-dns-016.com`.
-- [ ] Site, second round: phone visitors get two buttons that mostly cannot
-      work there (30% of November's 235 visitors); highlight the visitor's own
-      browser; UTM tags on the store links; a page title that answers the
-      search; link the guides from more than the footer; translated pages.
+- [ ] Site, second round, on the site's `homepage-round-2` branch (2026-12-01),
+      checked on a local build and a Vercel preview, not deployed yet: install
+      buttons that fit the visitor's browser and phone, UTM tags on the store
+      links (`utm_source=xdim.app`, campaigns home / faq / guide), a Guides
+      section on the homepage. The page title was left alone on purpose (see
+      that commit). Once live, the tags show up in the Chrome Web Store
+      dashboard's analytics and AMO's statistics.
+- [ ] Site, later: translated pages (the extension ships in ten languages, the
+      site is English only); the hero's text and buttons fade in with
+      JavaScript, about a second after first paint; retake the two homepage X
+      captures at 2x.
 - [x] Site: merge the `release/2.0-changelog` branch in `x-dim-mode-site` and deploy
   Done 2026-11-30: merged to the site's main and deployed; xdim.app's changelog lists 2.0.0.
 - [x] Site: three guides and `/llms.txt` are live on xdim.app (2026-11-29),
