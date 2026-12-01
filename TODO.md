@@ -85,6 +85,16 @@ of x.com were taken (they are not in git).
 
 ## After release
 
+- [ ] Site: homepage product section and 2.0 copy fixes are on the site's
+      `homepage-2.0` branch (2026-12-01), checked on a Vercel preview. Not
+      merged to the site's main and not deployed yet: needs a yes.
+- [ ] Site: `www.xdim.app` does not resolve. It is added to the Vercel project
+      as a 308 redirect to xdim.app; what is missing is the DNS record at
+      Spaceship: CNAME `www` -> `8496c491b70a4262.vercel-dns-016.com`.
+- [ ] Site, second round: phone visitors get two buttons that mostly cannot
+      work there (30% of November's 235 visitors); highlight the visitor's own
+      browser; UTM tags on the store links; a page title that answers the
+      search; link the guides from more than the footer; translated pages.
 - [x] Site: merge the `release/2.0-changelog` branch in `x-dim-mode-site` and deploy
   Done 2026-11-30: merged to the site's main and deployed; xdim.app's changelog lists 2.0.0.
 - [x] Site: three guides and `/llms.txt` are live on xdim.app (2026-11-29),
