@@ -120,6 +120,15 @@ of x.com were taken (they are not in git).
 Unchanged: the Partner Center account still needs to clear verification
 (detail was in NOTES.local.md). The Chrome zip is what gets uploaded there.
 
+## In the repo, waiting for the next release
+
+- [x] Update screen: the Sidebar line now says what a click does ("Choose what
+      to hide from X's sidebar.", key `sidebarPickHint`, ten locales). A user
+      pointed out that "Choose what shows" reads the wrong way round when
+      clicking an icon hides it. Only people who go from 1.x straight to the
+      next version will see it; the update screen opens once per major bump.
+      Goes in the next changelog entry.
+
 ## Still open from earlier releases
 
 - [ ] Manual test: image grid on a 4-image post, quote-tweet with images, and

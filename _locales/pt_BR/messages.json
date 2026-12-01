@@ -173,6 +173,10 @@
     "message": "Escolha o que aparece na barra lateral do X.",
     "description": "Sidebar page (under Extras): one line above a list of X's sidebar items, each with a switch that shows or hides it"
   },
+  "sidebarPickHint": {
+    "message": "Escolha o que ocultar na barra lateral do X.",
+    "description": "Welcome screen: one line above a row of X's sidebar icons. All are shown at first; pressing an icon hides that item from X's sidebar, pressing it again brings it back"
+  },
   "navExplore": {
     "message": "Explorar",
     "description": "Name of an item in X's sidebar (screen reader label and tooltip in the sidebar picker); match X's own wording"

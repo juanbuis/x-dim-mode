@@ -173,6 +173,10 @@
     "message": "X 사이드바에 표시할 항목을 선택하세요.",
     "description": "Sidebar page (under Extras): one line above a list of X's sidebar items, each with a switch that shows or hides it"
   },
+  "sidebarPickHint": {
+    "message": "X 사이드바에서 숨길 항목을 선택하세요.",
+    "description": "Welcome screen: one line above a row of X's sidebar icons. All are shown at first; pressing an icon hides that item from X's sidebar, pressing it again brings it back"
+  },
   "navExplore": {
     "message": "탐색하기",
     "description": "Name of an item in X's sidebar (screen reader label and tooltip in the sidebar picker); match X's own wording"

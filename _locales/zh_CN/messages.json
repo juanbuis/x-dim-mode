@@ -173,6 +173,10 @@
     "message": "选择在 X 侧边栏中显示的项目。",
     "description": "Sidebar page (under Extras): one line above a list of X's sidebar items, each with a switch that shows or hides it"
   },
+  "sidebarPickHint": {
+    "message": "选择要在 X 侧边栏中隐藏的项目。",
+    "description": "Welcome screen: one line above a row of X's sidebar icons. All are shown at first; pressing an icon hides that item from X's sidebar, pressing it again brings it back"
+  },
   "navExplore": {
     "message": "探索",
     "description": "Name of an item in X's sidebar (screen reader label and tooltip in the sidebar picker); match X's own wording"

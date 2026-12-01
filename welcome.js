@@ -299,7 +299,7 @@ function buildUpdatePanel() {
   hueRow.hidden = (state.buttonColor || "white") !== "custom";
   // Sidebar: X's own icons, tap one to hide it (same control as Extras).
   const side = el("div", "row row-stack");
-  side.append(rowText(msg("sidebarItems"), msg("sidebarHint")), buildNavPicker(state.hiddenNav, (list) => {
+  side.append(rowText(msg("sidebarItems"), msg("sidebarPickHint")), buildNavPicker(state.hiddenNav, (list) => {
     state.hiddenNav = list;
     setSettings({ hiddenNav: list });
     renderMock(state);
