@@ -85,9 +85,10 @@ of x.com were taken (they are not in git).
 
 ## After release
 
-- [ ] Site: homepage product section and 2.0 copy fixes are on the site's
-      `homepage-2.0` branch (2026-12-01), checked on a Vercel preview. Not
-      merged to the site's main and not deployed yet: needs a yes.
+- [x] Site: homepage product section and 2.0 copy fixes (moon, "Chrome and
+      Firefox", Extras list, two FAQ answers, privacy policy) are live on
+      xdim.app, merged to the site's main (2026-12-01). Checked on the live
+      site at desktop and phone widths.
 - [ ] Site: `www.xdim.app` does not resolve. It is added to the Vercel project
       as a 308 redirect to xdim.app; what is missing is the DNS record at
       Spaceship: CNAME `www` -> `8496c491b70a4262.vercel-dns-016.com`.
