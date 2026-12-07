@@ -141,13 +141,14 @@ Unchanged: the Partner Center account still needs to clear verification
       grok.com/imagine with its own icon, so the Grok-glyph rule missed it).
       Asked for in a 5-star CWS review on 2026-12-05. Verified live on
       logged-in X by injecting the rule; not yet run from a built zip.
-- [ ] 4-star CWS review, 2026-12-05: "my X is just dark", Extras work, Dim
+- [x] 4-star CWS review, 2026-12-05: "my X is just dark", Extras work, Dim
       doesn't. Not reproduced: on Juan's account X sets data-theme=dark, the
       class applies and the page is navy, and X's stylesheet still has only
       light and dark. Suspects: a dark-mode extension (Dark Reader) or
       Chrome's forced dark mode over X's Light theme, or an X tab left open
-      across the 2.0.0 auto-update. Reply on the review asking for X's theme
-      setting and other dark-mode extensions.
+      across the 2.0.0 auto-update. The reviewer removed the review on
+      2026-12-07 before any reply went up, so it was most likely resolved on
+      their side. Reopen if the same report comes back.
 
 ## Still open from earlier releases
 
