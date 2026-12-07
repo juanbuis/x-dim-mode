@@ -798,6 +798,9 @@ function removeCopyLinkFirst() {
 // glyph, so the icon is the signal: language-independent, and it catches new
 // placements without a selector each. :not(:has()) keeps it to the innermost
 // control. Not gated on the dim class: it's a layout preference.
+// The exception is "Edit image" on photos (Dec 2026): its own pencil-and-
+// sparkle glyph, but it links to grok.com/imagine. Links in posts go through
+// t.co, so an href on grok.com is always X's own Grok UI.
 
 const HIDEGROK_CSS_ID = "x-dim-hidegrok-css";
 const HIDEGROK_CLASS = "x-dim-hidegrok";
@@ -809,6 +812,7 @@ function ensureHideGrokCSS() {
   style.id = HIDEGROK_CSS_ID;
   style.textContent = `
     html.${HIDEGROK_CLASS} a[href="/i/grok"],
+    html.${HIDEGROK_CLASS} a[href^="https://grok.com/"],
     html.${HIDEGROK_CLASS} :is(a, button):has(${GROK_ICON}):not(:has(:is(a, button) ${GROK_ICON})),
     html.${HIDEGROK_CLASS} [data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] ${GROK_ICON}),
     html.${HIDEGROK_CLASS} [data-testid="GrokDrawer"] {
