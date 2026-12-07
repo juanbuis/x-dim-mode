@@ -122,6 +122,10 @@ Unchanged: the Partner Center account still needs to clear verification
 
 ## In the repo, waiting for the next release
 
+- [x] The update screen opens in a background tab instead of taking focus. A
+      user emailed (Nov 30) that it pulled them out of a film more than once.
+      The install screen still opens in front. Not yet checked from a built zip
+      (update with the old version loaded, then reload as the new one).
 - [x] Update screen: the Sidebar line now says what a click does ("Choose what
       to hide from X's sidebar.", key `sidebarPickHint`, ten locales). A user
       pointed out that "Choose what shows" reads the wrong way round when
