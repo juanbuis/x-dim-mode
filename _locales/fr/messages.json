@@ -177,6 +177,10 @@
     "message": "Choisissez les éléments à masquer dans la barre latérale de X.",
     "description": "Welcome screen: one line above a row of X's sidebar icons. All are shown at first; pressing an icon hides that item from X's sidebar, pressing it again brings it back"
   },
+  "updatePageToggle": {
+    "message": "Ouvrir cette page après les mises à jour",
+    "description": "Update screen: a switch at the very bottom. On (the default) means this page opens in a background tab after big updates; turning it off stops that"
+  },
   "navExplore": {
     "message": "Explorer",
     "description": "Name of an item in X's sidebar (screen reader label and tooltip in the sidebar picker); match X's own wording"

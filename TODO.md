@@ -126,6 +126,11 @@ Unchanged: the Partner Center account still needs to clear verification
       user emailed (Nov 30) that it pulled them out of a film more than once.
       The install screen still opens in front. Not yet checked from a built zip
       (update with the old version loaded, then reload as the new one).
+- [x] A switch at the foot of the update screen, "Open this page after
+      updates" (`updatePageToggle`, ten locales, storage key `updatePage`),
+      so people can stop the page without uninstalling. On by default. Checked
+      rendered in all ten locales, RTL and a narrow window; the background.js
+      side is untested until a real update from a built zip.
 - [x] Update screen: the Sidebar line now says what a click does ("Choose what
       to hide from X's sidebar.", key `sidebarPickHint`, ten locales). A user
       pointed out that "Choose what shows" reads the wrong way round when

@@ -408,6 +408,21 @@ if (isUpdate) {
   actions.appendChild(rateBtn);
 }
 
+// The way out, at the foot of the update screen: a person who would rather
+// not get this page can say so where it bothered them. Off means background.js
+// opens nothing on the next update; the popup and Extras still work as before.
+if (isUpdate) {
+  const sw = document.getElementById("updatePageSwitch");
+  document.getElementById("updatePrefLabel").textContent = msg("updatePageToggle");
+  chrome.storage.local.get("updatePage", (local) => {
+    chrome.storage.sync.get("updatePage", (sync) => {
+      sw.checked = (local.updatePage ?? sync.updatePage) !== false;
+      document.getElementById("updatePref").hidden = false;
+    });
+  });
+  sw.addEventListener("change", () => setSettings({ updatePage: sw.checked }));
+}
+
 // Cross-promo, on both screens: Juan's other projects, as a quiet "same maker"
 // note at the very end, after the email box and the buttons. UTM tags (medium
 // says which screen) so the click-through is measurable on the other side.

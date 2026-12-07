@@ -105,12 +105,20 @@ chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
     if (isMajorBump || SHOW_UPDATE_PAGE_FOR.includes(v)) {
       const params = new URLSearchParams({ v, reason });
       params.set("from", previousVersion);
-      // In the background: updates land whenever Chrome decides, and a tab
-      // that takes focus pulled someone out of a film they were watching
-      // (email, Nov 2026). They find the tab when they next look at the strip.
-      chrome.tabs.create({
-        url: chrome.runtime.getURL(`welcome.html?${params}`),
-        active: false,
+      // `updatePage: false` is the switch at the foot of the update screen.
+      // Local first, then sync, like every other setting.
+      chrome.storage.local.get("updatePage", (local) => {
+        chrome.storage.sync.get("updatePage", (sync) => {
+          const pref = local.updatePage ?? sync.updatePage;
+          if (pref === false) return;
+          // In the background: updates land whenever Chrome decides, and a
+          // tab that took focus pulled someone out of a film (email, Nov
+          // 2026). They find it the next time they look at the tab strip.
+          chrome.tabs.create({
+            url: chrome.runtime.getURL(`welcome.html?${params}`),
+            active: false,
+          });
+        });
       });
     }
   }

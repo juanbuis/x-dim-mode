@@ -177,6 +177,10 @@
     "message": "X 사이드바에서 숨길 항목을 선택하세요.",
     "description": "Welcome screen: one line above a row of X's sidebar icons. All are shown at first; pressing an icon hides that item from X's sidebar, pressing it again brings it back"
   },
+  "updatePageToggle": {
+    "message": "업데이트 후 이 페이지 열기",
+    "description": "Update screen: a switch at the very bottom. On (the default) means this page opens in a background tab after big updates; turning it off stops that"
+  },
   "navExplore": {
     "message": "탐색하기",
     "description": "Name of an item in X's sidebar (screen reader label and tooltip in the sidebar picker); match X's own wording"
