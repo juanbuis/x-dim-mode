@@ -150,6 +150,15 @@ Unchanged: the Partner Center account still needs to clear verification
       2026-12-07 before any reply went up, so it was most likely resolved on
       their side. Reopen if the same report comes back.
 
+- [ ] CWS review, 2026-12-10: prefers pure black, "set the dark blue option
+      to be hidden", but scrolling brings navy back. Not reproduced on Chrome:
+      picking X's Dark in Appearance turns Dim off, and the page stays black
+      through two long scrolls and a reload (no x-dim-active, no scanner
+      classes, cache "0"). "Back on scroll" points at the MutationObserver's
+      re-apply, which only runs while `_enabled` is true in that tab, so the
+      tab still thought Dim was on. Unknown: browser, version, and whether
+      they turned Dim off in the popup or in X's panel. Reply asks.
+
 ## Still open from earlier releases
 
 - [ ] Manual test: image grid on a 4-image post, quote-tweet with images, and
