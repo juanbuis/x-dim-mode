@@ -13,6 +13,8 @@ let _copyLinkFirst = false;
 let _buttonColor = "white";
 let _buttonHex = "";
 let _hideGrok = false;
+let _hidePremium = false;
+let _hideDiscover = false;
 
 // ── Theme Definitions ──────────────────────────────────────────────
 
@@ -34,7 +36,7 @@ let _customHue = 210;
 // local and fall back to sync — see getSettings for why that order matters.
 // Remote changes arrive via onChanged and are mirrored back into local.
 
-const SETTING_KEYS = ["enabled", "theme", "customHue", "birdLogo", "oldFont", "classicFavicon", "tweetWording", "followingTab", "imageGrid", "copyLinkFirst", "buttonColor", "buttonHex", "hideGrok", "hiddenNav"];
+const SETTING_KEYS = ["enabled", "theme", "customHue", "birdLogo", "oldFont", "classicFavicon", "tweetWording", "followingTab", "imageGrid", "copyLinkFirst", "buttonColor", "buttonHex", "hideGrok", "hidePremium", "hideDiscover", "hiddenNav"];
 
 function getSettings(cb) {
   chrome.storage.sync.get(SETTING_KEYS, (syncVals) => {
@@ -858,6 +860,129 @@ function applyHideGrok() {
 
 function removeHideGrok() {
   document.documentElement.classList.remove(HIDEGROK_CLASS);
+}
+
+// ── Hide Premium promos ───────────────────────────────────────────
+// X's sign-up prompts all link to /i/premium_sign_up (Premium Business to
+// /i/premium-business). Links in posts go through t.co, so a relative href
+// there is always X's own upsell — the same reasoning as grok.com above.
+// In the right-hand column the link sits in a card (heading, blurb, button),
+// and the card has no marker of its own. So it is found at runtime: climb
+// from the link while the ancestor holds at most one heading (the card's
+// own); the first ancestor with more is the column's list of cards. The
+// subscription nav item is the Sidebar items Extra's, not this one's.
+
+const HIDEPREMIUM_CSS_ID = "x-dim-hidepremium-css";
+const HIDEPREMIUM_CLASS = "x-dim-hidepremium";
+const PREMIUM_CARD_ATTR = "data-xdm-premium-card";
+const PREMIUM_LINK = 'a[href^="/i/premium_sign_up"], a[href^="/i/premium-business"]';
+
+function ensureHidePremiumCSS() {
+  if (document.getElementById(HIDEPREMIUM_CSS_ID)) return;
+  const style = document.createElement("style");
+  style.id = HIDEPREMIUM_CSS_ID;
+  style.textContent = `
+    html.${HIDEPREMIUM_CLASS} :is(${PREMIUM_LINK}),
+    html.${HIDEPREMIUM_CLASS} [${PREMIUM_CARD_ATTR}] {
+      display: none !important;
+    }
+  `;
+  (document.head || document.documentElement).appendChild(style);
+}
+
+function markPremiumCards() {
+  for (const a of document.querySelectorAll(PREMIUM_LINK)) {
+    // The legacy UI wraps each card in its own <aside>; the redesign's <aside>
+    // is the whole column. sidebarColumn first keeps the legacy climb going.
+    const column = a.closest('[data-testid="sidebarColumn"]') || a.closest("aside");
+    if (!column) continue;
+    let card = a;
+    while (card.parentElement && card.parentElement !== column) {
+      const up = card.parentElement;
+      if (up.querySelectorAll("h2").length > 1 || up.querySelector("input, form")) break;
+      card = up;
+    }
+    if (card !== a && !card.hasAttribute(PREMIUM_CARD_ATTR)) card.setAttribute(PREMIUM_CARD_ATTR, "1");
+  }
+}
+
+function applyHidePremium() {
+  ensureHidePremiumCSS();
+  document.documentElement.classList.add(HIDEPREMIUM_CLASS);
+  markPremiumCards();
+}
+
+function removeHidePremium() {
+  // Marks stay; without the class they hide nothing.
+  document.documentElement.classList.remove(HIDEPREMIUM_CLASS);
+}
+
+// ── Hide Discover more ────────────────────────────────────────────
+// Under a post's replies X appends "Discover more": a heading, then an
+// endless run of suggested posts. They are items of the same virtualized
+// list as the replies (absolutely positioned <li data-index>), so there is no
+// container to hide, and hiding the items alone leaves the list's height
+// behind as blank, scrollable space that keeps loading more. Instead the
+// list is clipped where the heading's item starts. The heading is the signal:
+// the only visible <h2> inside a reply list item (the rest are sr-only), so
+// it is found without reading its text, in any language. The cut is kept
+// per list and page: once scrolled far, the virtualizer drops the heading's
+// item, and the list must stay cut.
+
+const HIDEDISCOVER_CSS_ID = "x-dim-hidediscover-css";
+const HIDEDISCOVER_CLASS = "x-dim-hidediscover";
+const DISCOVER_CUT_ATTR = "data-xdm-discover-cut";
+
+function ensureHideDiscoverCSS() {
+  if (document.getElementById(HIDEDISCOVER_CSS_ID)) return;
+  const style = document.createElement("style");
+  style.id = HIDEDISCOVER_CSS_ID;
+  style.textContent = `
+    html.${HIDEDISCOVER_CLASS} ul[${DISCOVER_CUT_ATTR}] {
+      max-height: var(--xdm-discover-cut) !important;
+      overflow: clip !important;
+    }
+  `;
+  (document.head || document.documentElement).appendChild(style);
+}
+
+function cutDiscover() {
+  const onPost = /\/status\/\d+/.test(location.pathname);
+  // A list kept across a navigation must not carry the last post's cut.
+  for (const ul of document.querySelectorAll(`ul[${DISCOVER_CUT_ATTR}]`)) {
+    if (ul.getAttribute(DISCOVER_CUT_ATTR) !== location.pathname) {
+      ul.removeAttribute(DISCOVER_CUT_ATTR);
+      ul.style.removeProperty("--xdm-discover-cut");
+    }
+  }
+  if (!onPost) return;
+  for (const h of document.querySelectorAll("main li[data-index] h2")) {
+    if (h.closest(".sr-only, [role='article']") || !h.getClientRects().length) continue;
+    const li = h.closest("li[data-index]");
+    const ul = li.parentElement;
+    if (!ul || ul.tagName !== "UL") continue;
+    const cut = Math.max(0, Math.round(li.getBoundingClientRect().top - ul.getBoundingClientRect().top));
+    const value = `${cut}px`;
+    if (ul.style.getPropertyValue("--xdm-discover-cut") !== value) ul.style.setProperty("--xdm-discover-cut", value);
+    if (ul.getAttribute(DISCOVER_CUT_ATTR) !== location.pathname) ul.setAttribute(DISCOVER_CUT_ATTR, location.pathname);
+  }
+}
+
+let _discoverQueued = false;
+function queueCutDiscover() {
+  if (_discoverQueued) return;
+  _discoverQueued = true;
+  requestAnimationFrame(() => { _discoverQueued = false; if (_hideDiscover) cutDiscover(); });
+}
+
+function applyHideDiscover() {
+  ensureHideDiscoverCSS();
+  document.documentElement.classList.add(HIDEDISCOVER_CLASS);
+  cutDiscover();
+}
+
+function removeHideDiscover() {
+  document.documentElement.classList.remove(HIDEDISCOVER_CLASS);
 }
 
 // ── Sidebar items ─────────────────────────────────────────────────
@@ -1815,6 +1940,10 @@ function startObserver() {
           }
         }
       }
+      // Premium cards and the Discover cut have no marker of their own; both
+      // are found again whenever the page changes.
+      if (_hidePremium) markPremiumCards();
+      if (_hideDiscover) queueCutDiscover();
       // Re-arm + apply the Following-tab nudge on SPA route changes
       trackRouteForFollowing();
       tryDefaultFollowing();
@@ -1843,7 +1972,7 @@ function fullRescan() {
 }
 
 // Init — single merged storage read (sync preferred, local fallback)
-getSettings(({ enabled, theme, customHue, birdLogo, oldFont, classicFavicon, tweetWording, followingTab, imageGrid, copyLinkFirst, buttonColor, buttonHex, hideGrok, hiddenNav }) => {
+getSettings(({ enabled, theme, customHue, birdLogo, oldFont, classicFavicon, tweetWording, followingTab, imageGrid, copyLinkFirst, buttonColor, buttonHex, hideGrok, hidePremium, hideDiscover, hiddenNav }) => {
   _theme = theme ?? "dim";
   _customHue = customHue ?? 210;
   _birdLogo = !!birdLogo;
@@ -1856,6 +1985,8 @@ getSettings(({ enabled, theme, customHue, birdLogo, oldFont, classicFavicon, twe
   _buttonColor = buttonColor || "white";
   _buttonHex = buttonHex || "";
   _hideGrok = !!hideGrok;
+  _hidePremium = !!hidePremium;
+  _hideDiscover = !!hideDiscover;
 
   if (enabled === undefined) {
     // Genuinely first run — unless this device already recorded "off", in
@@ -1920,6 +2051,8 @@ getSettings(({ enabled, theme, customHue, birdLogo, oldFont, classicFavicon, twe
   if (_imageGrid) applyImageGrid();
   if (_copyLinkFirst) applyCopyLinkFirst();
   if (_hideGrok) applyHideGrok();
+  if (_hidePremium) applyHidePremium();
+  if (_hideDiscover) applyHideDiscover();
   applyHiddenNav(hiddenNav);
 
   // Apply button color if set
@@ -2062,6 +2195,16 @@ chrome.storage.onChanged.addListener((changes, area) => {
     _hideGrok = !!changes.hideGrok.newValue;
     if (_hideGrok) applyHideGrok();
     else removeHideGrok();
+  }
+  if (changes.hidePremium) {
+    _hidePremium = !!changes.hidePremium.newValue;
+    if (_hidePremium) applyHidePremium();
+    else removeHidePremium();
+  }
+  if (changes.hideDiscover) {
+    _hideDiscover = !!changes.hideDiscover.newValue;
+    if (_hideDiscover) applyHideDiscover();
+    else removeHideDiscover();
   }
   if (changes.hiddenNav) applyHiddenNav(changes.hiddenNav.newValue);
   if (changes.oldFont) {

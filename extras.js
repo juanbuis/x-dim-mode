@@ -10,6 +10,8 @@ const followingTabToggle = document.getElementById("followingTabToggle");
 const imageGridToggle = document.getElementById("imageGridToggle");
 const copyLinkFirstToggle = document.getElementById("copyLinkFirstToggle");
 const hideGrokToggle = document.getElementById("hideGrokToggle");
+const hidePremiumToggle = document.getElementById("hidePremiumToggle");
+const hideDiscoverToggle = document.getElementById("hideDiscoverToggle");
 
 // i18n
 document.getElementById("backLabel").textContent = chrome.i18n.getMessage("appName");
@@ -26,6 +28,8 @@ document.getElementById("groupLookLabel").textContent = chrome.i18n.getMessage("
 document.getElementById("groupTimelineLabel").textContent = chrome.i18n.getMessage("groupTimeline");
 document.getElementById("groupDeclutterLabel").textContent = chrome.i18n.getMessage("groupDeclutter");
 document.getElementById("hideGrokLabel").textContent = chrome.i18n.getMessage("hideGrok");
+document.getElementById("hidePremiumLabel").textContent = chrome.i18n.getMessage("hidePremium");
+document.getElementById("hideDiscoverLabel").textContent = chrome.i18n.getMessage("hideDiscover");
 document.getElementById("sidebarLabel").textContent = chrome.i18n.getMessage("sidebarItems");
 
 // Footer: report + review only. Follow and Share live in the popup's footer;
@@ -47,7 +51,7 @@ reportLink.textContent = chrome.i18n.getMessage("reportProblem");
 }
 
 // Load state (sync preferred, local fallback — mirrors helpers in popup.js)
-const EXTRA_KEYS = ["birdLogo", "tweetWording", "classicFavicon", "oldFont", "followingTab", "imageGrid", "copyLinkFirst", "hideGrok"];
+const EXTRA_KEYS = ["birdLogo", "tweetWording", "classicFavicon", "oldFont", "followingTab", "imageGrid", "copyLinkFirst", "hideGrok", "hidePremium", "hideDiscover"];
 const TOGGLES = {
   birdLogo: birdToggle,
   tweetWording: tweetWordingToggle,
@@ -57,6 +61,8 @@ const TOGGLES = {
   imageGrid: imageGridToggle,
   copyLinkFirst: copyLinkFirstToggle,
   hideGrok: hideGrokToggle,
+  hidePremium: hidePremiumToggle,
+  hideDiscover: hideDiscoverToggle,
 };
 
 // Sidebar items are chosen on their own page (sidebar.html); here they only

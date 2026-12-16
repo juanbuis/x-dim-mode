@@ -165,6 +165,14 @@
     "message": "Hide Grok",
     "description": "Extras toggle: hide every Grok button and link on X"
   },
+  "hidePremium": {
+    "message": "Hide Premium promos",
+    "description": "Extras toggle: hide X's Premium sign-up box in the right sidebar and other sign-up prompts"
+  },
+  "hideDiscover": {
+    "message": "Hide Discover more",
+    "description": "Extras toggle: hide the \"Discover more\" suggested posts under a post's replies"
+  },
   "sidebarItems": {
     "message": "Sidebar",
     "description": "Extras: row that opens the Sidebar page, and that page's title"
@@ -340,5 +348,13 @@
   "tipHideGrok": {
     "message": "Removes Grok from the sidebar, posts, profiles and the floating button.",
     "description": "Extras: explanation shown when hovering the info icon next to \"Hide Grok\". One short sentence."
+  },
+  "tipHidePremium": {
+    "message": "Removes the Subscribe to Premium box and X's other sign-up prompts.",
+    "description": "Extras: explanation shown when hovering the info icon next to \"Hide Premium promos\". One short sentence."
+  },
+  "tipHideDiscover": {
+    "message": "Removes the suggested posts X adds below a post's replies.",
+    "description": "Extras: explanation shown when hovering the info icon next to \"Hide Discover more\". One short sentence."
   }
 }

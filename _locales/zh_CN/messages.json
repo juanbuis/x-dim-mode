@@ -165,6 +165,14 @@
     "message": "隐藏 Grok",
     "description": "Extras toggle: hide every Grok button and link on X"
   },
+  "hidePremium": {
+    "message": "隐藏 Premium 推广",
+    "description": "Extras toggle: hide X's Premium sign-up box in the right sidebar and other sign-up prompts"
+  },
+  "hideDiscover": {
+    "message": "隐藏帖子下方的推荐",
+    "description": "Extras toggle: hide the \"Discover more\" suggested posts under a post's replies"
+  },
   "sidebarItems": {
     "message": "侧边栏",
     "description": "Extras: row that opens the Sidebar page, and that page's title"
@@ -340,5 +348,13 @@
   "tipHideGrok": {
     "message": "从侧边栏、帖子、个人资料和悬浮按钮中移除 Grok。",
     "description": "Extras: explanation shown when hovering the info icon next to \"Hide Grok\". One short sentence."
+  },
+  "tipHidePremium": {
+    "message": "移除“订阅 Premium”框和 X 的其他订阅提示。",
+    "description": "Extras: explanation shown when hovering the info icon next to \"Hide Premium promos\". One short sentence."
+  },
+  "tipHideDiscover": {
+    "message": "移除 X 在回复下方添加的推荐帖子。",
+    "description": "Extras: explanation shown when hovering the info icon next to \"Hide Discover more\". One short sentence."
   }
 }

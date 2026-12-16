@@ -178,7 +178,19 @@ Unchanged: the Partner Center account still needs to clear verification
       paths over rects, so only a hidden old-style copy was swapped. The svg
       is now marked and CSS paints the bird as a mask. Verified in Firefox
       162 (on, off, on, survives navigation) and Chrome (CSS run inline).
-      Reply to the reporter is a Gmail draft, says "looking into it".
+      Reply to the reporter is a Gmail draft (now says fixed in the next update).
+- [x] Two new Extras from the same report, in Declutter: Hide Premium promos
+      (`hidePremium`) and Hide Discover more (`hideDiscover`). EXTRAS_REVISION
+      is 6. Premium: every link to /i/premium_sign_up or /i/premium-business
+      is hidden, and in the right column the card around it (found by
+      climbing while the ancestor holds at most one h2). Only tested with a
+      copy of X's card inserted into the sidebar, since this account has
+      Premium and X never shows it the box; check on a free account.
+      Discover more: the reply list is clipped where the heading's item
+      starts. Verified in Firefox 162: on, off, on, home untouched. Labels
+      measured at the Extras page's real width (165px for the label) in all
+      ten locales. Release: changelog, store copy and site changelog need
+      both.
 
 ## Still open from earlier releases
 

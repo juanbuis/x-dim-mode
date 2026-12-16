@@ -165,6 +165,14 @@
     "message": "Grok を隠す",
     "description": "Extras toggle: hide every Grok button and link on X"
   },
+  "hidePremium": {
+    "message": "Premiumを非表示",
+    "description": "Extras toggle: hide X's Premium sign-up box in the right sidebar and other sign-up prompts"
+  },
+  "hideDiscover": {
+    "message": "おすすめを非表示",
+    "description": "Extras toggle: hide the \"Discover more\" suggested posts under a post's replies"
+  },
   "sidebarItems": {
     "message": "サイドバー",
     "description": "Extras: row that opens the Sidebar page, and that page's title"
@@ -340,5 +348,13 @@
   "tipHideGrok": {
     "message": "サイドバー、ポスト、プロフィール、フローティングボタンからGrokを消します。",
     "description": "Extras: explanation shown when hovering the info icon next to \"Hide Grok\". One short sentence."
+  },
+  "tipHidePremium": {
+    "message": "「Premiumに登録」のボックスなど、Xの登録案内を非表示にします。",
+    "description": "Extras: explanation shown when hovering the info icon next to \"Hide Premium promos\". One short sentence."
+  },
+  "tipHideDiscover": {
+    "message": "Xが返信の下に追加するおすすめの投稿を非表示にします。",
+    "description": "Extras: explanation shown when hovering the info icon next to \"Hide Discover more\". One short sentence."
   }
 }
