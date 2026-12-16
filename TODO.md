@@ -159,16 +159,17 @@ Unchanged: the Partner Center account still needs to clear verification
       tab still thought Dim was on. Unknown: browser, version, and whether
       they turned Dim off in the popup or in X's panel. Reply asks.
 
-- [ ] Problem report by email, 2026-12-16, Firefox 162 on Mac, 2.0.0:
+- [x] Problem report by email, 2026-12-16, Firefox 162 on Mac, 2.0.0:
       "Tweet" wording "always post", and opening a post then scrolling at
-      once jumps back to the top. On Chrome (logged in) the wording code
-      still matches both Post buttons (#sidebar-compose-post and the
-      composer's xds-button) and they stay "Tweet"; never tested on Firefox
-      (not installed on the Mac). Not covered by the wording at all: the
-      "Post" title on a post page and the "Post your reply" placeholder,
-      which may be what they mean. The jump: a scroll right after opening a
-      post was swallowed (page still short while replies load), not
-      bounced; the extension has no scroll calls, so likely X's own.
+      once jumps back to the top. Tested in Firefox 162 (logged in): both
+      Post buttons do switch to "Tweet", live from Extras and after reload.
+      What stayed "Post" was a post page's heading, "Post your reply" and
+      the compose window's "Create post"; those are now covered (headings
+      by whole-text match only, so "Washington Post" is safe). Still "posts":
+      profile and trend counts (no stable signal). If their X is not in
+      English, nothing swaps: the rules are English-only.
+      The jump is X's own: with the extension removed, X's
+      `scrollProgrammatically` calls scrollTo top 1-3 s after a post opens.
       Ideas from the same mail: bird in the top-left with Classic favicon,
       hide the right-hand Premium box, star instead of heart, hide
       "Discover more" under a post.

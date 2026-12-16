@@ -1112,6 +1112,17 @@ const WORDING_ARIA_SELECTOR = [
   'button:has(use[href^="#icon-repost"])',
 ].join(",");
 
+// Headings are matched by their whole text, never by a word inside it: a
+// post's page is titled "Post" and the compose window "Create post", but a
+// profile's heading is the person's display name, and "Washington Post" must
+// stay as written.
+const WORDING_HEADING_FORWARD = /^\s*(Create )?[Pp]osts?\s*$/;
+const WORDING_HEADING_REVERSE = /^\s*(Create )?[Tt]weets?\s*$/;
+
+// The composer's placeholder ("Post your reply") is X's text, not the user's,
+// and lives in attributes the text walker never sees.
+const WORDING_PLACEHOLDER_SELECTOR = "textarea[placeholder]";
+
 function xdmWordSwap(s, reverse) {
   const map = reverse ? WORDING_REVERSE : WORDING_FORWARD;
   let out = s;
@@ -1143,11 +1154,27 @@ function applyTweetWording(root, reverse) {
   for (const el of textEls) swapWordingText(el, reverse);
   const ariaEls = scope.querySelectorAll(WORDING_ARIA_SELECTOR);
   for (const el of ariaEls) swapWordingAria(el, reverse);
+  for (const h of scope.querySelectorAll("h2")) swapWordingHeading(h, reverse);
+  for (const t of scope.querySelectorAll(WORDING_PLACEHOLDER_SELECTOR)) swapWordingPlaceholder(t, reverse);
   // A freshly-added node may itself be a target rather than a container.
   if (scope !== document && scope.matches) {
     if (scope.matches(WORDING_TEXT_SELECTOR)) swapWordingText(scope, reverse);
     if (scope.matches(WORDING_ARIA_SELECTOR)) swapWordingAria(scope, reverse);
+    if (scope.matches("h2")) swapWordingHeading(scope, reverse);
+    if (scope.matches(WORDING_PLACEHOLDER_SELECTOR)) swapWordingPlaceholder(scope, reverse);
   }
+}
+
+function swapWordingHeading(h, reverse) {
+  const re = reverse ? WORDING_HEADING_REVERSE : WORDING_HEADING_FORWARD;
+  if (re.test(h.textContent)) swapWordingText(h, reverse);
+}
+
+function swapWordingPlaceholder(el, reverse) {
+  const ph = el.getAttribute("placeholder");
+  const nv = ph && xdmWordSwap(ph, reverse);
+  if (nv && nv !== ph) el.setAttribute("placeholder", nv);
+  swapWordingAria(el, reverse);
 }
 
 // React can rewrite a button's text in place (no node insertion), so re-run
