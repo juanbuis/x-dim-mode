@@ -173,6 +173,12 @@ Unchanged: the Partner Center account still needs to clear verification
       Ideas from the same mail: bird in the top-left with Classic favicon,
       hide the right-hand Premium box, star instead of heart, hide
       "Discover more" under a post.
+- [x] Classic bird logo missed X's new top-left logo (found from the same
+      report, 2026-12-16). X's logo is now an animated 240x240 SVG of clip
+      paths over rects, so only a hidden old-style copy was swapped. The svg
+      is now marked and CSS paints the bird as a mask. Verified in Firefox
+      162 (on, off, on, survives navigation) and Chrome (CSS run inline).
+      Reply to the reporter is a Gmail draft, says "looking into it".
 
 ## Still open from earlier releases
 

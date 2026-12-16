@@ -544,14 +544,29 @@ function swapSinglePath(p) {
   return true;
 }
 
+// The Dec 2026 logo is no longer one path: it is an animated 240×240 SVG,
+// two clip paths (the strokes of the X) over filled rects. Rewriting a d
+// attribute can't turn that into a bird, so the svg is marked instead and
+// CSS hides its parts and paints the bird as a mask. No node is added or
+// moved, and turning the Extra off is removing the mark.
+const X_LOGO_SVG_PREFIXES = ["M211.207", "M216.211"];
+const BIRD_SVG_ATTR = "data-xdm-bird-svg";
+
+function markBirdSvg(p) {
+  const d = p.getAttribute("d");
+  if (!d || !X_LOGO_SVG_PREFIXES.some((pre) => d.startsWith(pre))) return;
+  const svg = p.closest("svg");
+  if (svg && !svg.hasAttribute(BIRD_SVG_ATTR)) svg.setAttribute(BIRD_SVG_ATTR, "1");
+}
+
 function swapBirdLogos(root) {
   if (!_birdLogo) return;
   const el = root || document;
   // querySelectorAll("svg path") misses paths when root IS the svg.
   // Query all paths, plus check root itself if it's a path element.
   const paths = el.querySelectorAll ? el.querySelectorAll("path") : [];
-  for (const p of paths) swapSinglePath(p);
-  if (el instanceof SVGPathElement) swapSinglePath(el);
+  for (const p of paths) { swapSinglePath(p); markBirdSvg(p); }
+  if (el instanceof SVGPathElement) { swapSinglePath(el); markBirdSvg(el); }
 }
 
 function ensureBirdCSS() {
@@ -562,11 +577,24 @@ function ensureBirdCSS() {
   // Keyed off X's own theme: keying it off the OS painted a blue bird on a
   // dark X for anyone whose OS is light. The media query only covers a page
   // that hasn't declared a theme yet.
+  const mask = `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${BIRD_PATH}"/></svg>`
+  )}") center / contain no-repeat`;
   style.textContent = `
     path[data-xdm-bird] { fill: currentColor !important; }
     html[data-theme="light"] path[data-xdm-bird] { fill: #1D9BF0 !important; }
     @media (prefers-color-scheme: light) {
       html:not([data-theme]) path[data-xdm-bird] { fill: #1D9BF0 !important; }
+    }
+    svg[${BIRD_SVG_ATTR}] > * { display: none !important; }
+    svg[${BIRD_SVG_ATTR}] {
+      background-color: currentColor !important;
+      -webkit-mask: ${mask};
+      mask: ${mask};
+    }
+    html[data-theme="light"] svg[${BIRD_SVG_ATTR}] { background-color: #1D9BF0 !important; }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme]) svg[${BIRD_SVG_ATTR}] { background-color: #1D9BF0 !important; }
     }
   `;
   (document.head || document.documentElement).appendChild(style);
@@ -582,6 +610,7 @@ function restoreBirdLogos() {
     p.removeAttribute("data-xdm-original-d");
     p.removeAttribute("data-xdm-bird");
   }
+  for (const svg of document.querySelectorAll(`svg[${BIRD_SVG_ATTR}]`)) svg.removeAttribute(BIRD_SVG_ATTR);
   removeBirdCSS();
 }
 
