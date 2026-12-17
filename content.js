@@ -900,6 +900,11 @@ function markPremiumCards() {
     while (card.parentElement && card.parentElement !== column) {
       const up = card.parentElement;
       if (up.querySelectorAll("h2").length > 1 || up.querySelector("input, form")) break;
+      // A sibling that wraps a heading is a neighbouring section, not part of
+      // this card (the card's own <h2> is a bare child, so it doesn't count).
+      // Without this, a card with no heading climbs into the box it shares
+      // with the next section and hides that too.
+      if ([...up.children].some((s) => s !== card && s.tagName !== "H2" && s.querySelector("h2"))) break;
       card = up;
     }
     if (card !== a && !card.hasAttribute(PREMIUM_CARD_ATTR)) card.setAttribute(PREMIUM_CARD_ATTR, "1");

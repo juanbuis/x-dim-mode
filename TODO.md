@@ -183,9 +183,10 @@ Unchanged: the Partner Center account still needs to clear verification
       (`hidePremium`) and Hide Discover more (`hideDiscover`). EXTRAS_REVISION
       is 6. Premium: every link to /i/premium_sign_up or /i/premium-business
       is hidden, and in the right column the card around it (found by
-      climbing while the ancestor holds at most one h2). Only tested with a
-      copy of X's card inserted into the sidebar, since this account has
-      Premium and X never shows it the box; check on a free account.
+      climbing until an ancestor holds a second h2 or a sibling section with
+      its own heading). Verified on a free account in Firefox 162: the real
+      "Subscribe to Premium" card (which has no h2) is hidden, Today's News,
+      What's happening and Who to follow stay, and off/on works live.
       Discover more: the reply list is clipped where the heading's item
       starts. Verified in Firefox 162: on, off, on, home untouched. Labels
       measured at the Extras page's real width (165px for the label) in all
