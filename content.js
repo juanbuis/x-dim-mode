@@ -1257,6 +1257,9 @@ const WORDING_TEXT_SELECTOR = [
   '#sidebar-compose-post',
   'form [data-slot="xds-button"]',
   '[role="menu"] [role="menuitem"]',
+  // The legacy composer's placeholder ("Post your reply") is a Draft.js
+  // element, not an attribute; it is X's text and vanishes once you type.
+  ".public-DraftEditorPlaceholder-inner",
 ].join(",");
 
 // aria-labels safe to rewrite (interactive controls, never tweet bodies).
