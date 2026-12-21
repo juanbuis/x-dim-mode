@@ -41,6 +41,8 @@ All off by default. Turn on only the ones you want.
 • Copy link first — Copy link back at the top of the share menu
 • Button color — Post and Follow buttons in white, your theme color, or any color you pick
 • Hide Grok — removes Grok from the sidebar, posts, and profiles
+• Hide Premium promos — removes the Subscribe to Premium box and X's other sign-up prompts
+• Hide Discover more — removes the suggested posts X adds below a post's replies
 • Sidebar — choose which items show in X's sidebar
 
 **Easier on the eyes**
@@ -92,6 +94,10 @@ that X switches to its dark theme, which is the one Dim recolors. It reads the
 same cookie to predict X's theme before first paint. No other cookie is read or
 written, and nothing is sent anywhere. New pages sidebar.html and tips.js are
 plain UI (a list of switches, and hover explanations in the Extras menu).
+
+New in 2.1.0: two more optional Extras that hide parts of X's page with CSS
+(Hide Premium promos, Hide Discover more). No new permissions, cookies or
+network requests.
 ```
 
 ---

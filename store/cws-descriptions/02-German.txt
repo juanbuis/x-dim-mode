@@ -19,6 +19,8 @@ Standardmäßig alle aus. Schalten Sie nur ein, was Sie möchten.
 • „Link kopieren" zuerst – „Link kopieren" steht im Teilen-Menü wieder ganz oben
 • Buttonfarbe – Posten- und Folgen-Schaltflächen in Weiß, in Ihrer Designfarbe oder in einer eigenen Farbe
 • Grok ausblenden – entfernt Grok aus der Seitenleiste, aus Beiträgen und Profilen
+• Premium ausblenden – entfernt die „Premium abonnieren"-Box und die anderen Abo-Hinweise von X
+• Vorschläge ausblenden – entfernt die vorgeschlagenen Beiträge, die X unter den Antworten eines Beitrags anhängt
 • Seitenleiste – wählen Sie, was in der Seitenleiste von X erscheint
 
 SCHONENDER FÜR DIE AUGEN

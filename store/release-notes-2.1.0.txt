@@ -1,0 +1,11 @@
+New
+• Hide Premium promos (Extras) — removes the Subscribe to Premium box and X's other sign-up prompts.
+• Hide Discover more (Extras) — removes the suggested posts X adds below a post's replies.
+• The update screen has a switch to stop it opening after updates, and it opens in a background tab.
+
+Fixed
+• Classic bird logo works with X's new logo in the top-left corner.
+• "Tweet, not Post" also covers a post's own page: the heading, the reply box and the compose window.
+• Hide Grok also hides "Edit image" on photos.
+
+Something broken? There's a "Report a problem" link in Extras.

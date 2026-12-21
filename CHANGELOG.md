@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0
+
+- **New:** "Hide Premium promos" (Extras) — removes the Subscribe to Premium box and X's other sign-up prompts. Thanks to Tuğrul for the idea.
+- **New:** "Hide Discover more" (Extras) — removes the suggested posts X adds below a post's replies. Also Tuğrul's idea.
+- **New:** the update screen has a switch to stop it opening after updates, and it now opens in a background tab instead of taking over the window.
+- **Fixed:** "Classic bird logo" missed X's new logo in the top-left corner. The bird is back there.
+- **Fixed:** "Tweet, not Post" now also covers a post's own page: the heading, "Tweet your reply" and the "Create tweet" window.
+- **Fixed:** "Hide Grok" also hides the "Edit image" button on photos.
+
 ## 2.0.0
 
 - **New: made for the redesigned X.** X rebuilt its whole site in November. Dim now covers all of it: handles and timestamps, Chat bubbles, notifications, settings, Creator Studio and the lines between posts all match your theme again.

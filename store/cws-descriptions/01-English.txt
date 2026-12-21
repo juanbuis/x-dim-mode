@@ -22,6 +22,8 @@ All off by default. Turn on only the ones you want.
 • Copy link first — Copy link back at the top of the share menu
 • Button color — Post and Follow buttons in white, your theme color, or any color you pick
 • Hide Grok — removes Grok from the sidebar, posts, and profiles
+• Hide Premium promos — removes the Subscribe to Premium box and X's other sign-up prompts
+• Hide Discover more — removes the suggested posts X adds below a post's replies
 • Sidebar — choose which items show in X's sidebar
 
 EASIER ON THE EYES

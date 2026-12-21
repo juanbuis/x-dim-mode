@@ -19,6 +19,8 @@ Tous désactivés par défaut. N'activez que ce que vous voulez.
 • « Copier le lien » d'abord : « Copier le lien » revient en haut du menu de partage
 • Couleur des boutons : les boutons Poster et Suivre en blanc, à la couleur de votre thème ou à celle de votre choix
 • Masquer Grok : retire Grok de la barre latérale, des publications et des profils
+• Masquer Premium : retire l'encart « S'abonner à Premium » et les autres invitations à s'abonner de X
+• Masquer les suggestions : retire les publications suggérées que X ajoute sous les réponses d'une publication
 • Barre latérale : choisissez les éléments affichés dans la barre latérale de X
 
 PLUS DOUX POUR LES YEUX
