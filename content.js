@@ -925,8 +925,9 @@ function removeHidePremium() {
 // ── Hide Discover more ────────────────────────────────────────────
 // Under a post's replies X appends "Discover more": a heading, then an
 // endless run of suggested posts. They are items of the same virtualized
-// list as the replies (absolutely positioned <li data-index>), so there is no
-// container to hide, and hiding the items alone leaves the list's height
+// list as the replies (absolutely positioned items: <li data-index> in the
+// redesign, div[data-testid="cellInnerDiv"] on the older layout X still
+// serves some accounts), so there is no container to hide, and hiding the items alone leaves the list's height
 // behind as blank, scrollable space that keeps loading more. Instead the
 // list is clipped where the heading's item starts. The heading is the signal:
 // the only visible <h2> inside a reply list item (the rest are sr-only), so
@@ -937,13 +938,18 @@ function removeHidePremium() {
 const HIDEDISCOVER_CSS_ID = "x-dim-hidediscover-css";
 const HIDEDISCOVER_CLASS = "x-dim-hidediscover";
 const DISCOVER_CUT_ATTR = "data-xdm-discover-cut";
+const DISCOVER_ITEM = 'li[data-index], [data-testid="cellInnerDiv"]';
 
 function ensureHideDiscoverCSS() {
   if (document.getElementById(HIDEDISCOVER_CSS_ID)) return;
   const style = document.createElement("style");
   style.id = HIDEDISCOVER_CSS_ID;
   style.textContent = `
-    html.${HIDEDISCOVER_CLASS} ul[${DISCOVER_CUT_ATTR}] {
+    /* The older layout sizes the list with an inline min-height, which beats
+       max-height, so the height is set outright and the min-height zeroed. */
+    html.${HIDEDISCOVER_CLASS} [${DISCOVER_CUT_ATTR}] {
+      height: var(--xdm-discover-cut) !important;
+      min-height: 0 !important;
       max-height: var(--xdm-discover-cut) !important;
       overflow: clip !important;
     }
@@ -954,18 +960,18 @@ function ensureHideDiscoverCSS() {
 function cutDiscover() {
   const onPost = /\/status\/\d+/.test(location.pathname);
   // A list kept across a navigation must not carry the last post's cut.
-  for (const ul of document.querySelectorAll(`ul[${DISCOVER_CUT_ATTR}]`)) {
+  for (const ul of document.querySelectorAll(`[${DISCOVER_CUT_ATTR}]`)) {
     if (ul.getAttribute(DISCOVER_CUT_ATTR) !== location.pathname) {
       ul.removeAttribute(DISCOVER_CUT_ATTR);
       ul.style.removeProperty("--xdm-discover-cut");
     }
   }
   if (!onPost) return;
-  for (const h of document.querySelectorAll("main li[data-index] h2")) {
+  for (const h of document.querySelectorAll(`main :is(${DISCOVER_ITEM}) h2`)) {
     if (h.closest(".sr-only, [role='article']") || !h.getClientRects().length) continue;
-    const li = h.closest("li[data-index]");
+    const li = h.closest(DISCOVER_ITEM);
     const ul = li.parentElement;
-    if (!ul || ul.tagName !== "UL") continue;
+    if (!ul) continue;
     const cut = Math.max(0, Math.round(li.getBoundingClientRect().top - ul.getBoundingClientRect().top));
     const value = `${cut}px`;
     if (ul.style.getPropertyValue("--xdm-discover-cut") !== value) ul.style.setProperty("--xdm-discover-cut", value);
