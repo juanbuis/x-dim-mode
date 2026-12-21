@@ -832,10 +832,12 @@ function removeCopyLinkFirst() {
 // The exception is "Edit image" on photos (Dec 2026): its own pencil-and-
 // sparkle glyph, but it links to grok.com/imagine. Links in posts go through
 // t.co, so an href on grok.com is always X's own Grok UI.
+// The older layout X still serves some accounts draws Grok with a different
+// path (the "Grok actions" button on every post), so both are listed.
 
 const HIDEGROK_CSS_ID = "x-dim-hidegrok-css";
 const HIDEGROK_CLASS = "x-dim-hidegrok";
-const GROK_ICON = 'path[d^="m9.27 15.28 7.98-5.92"]';
+const GROK_ICON = ':is(path[d^="m9.27 15.28 7.98-5.92"], path[d^="M12.745 20.54l"])';
 
 function ensureHideGrokCSS() {
   if (document.getElementById(HIDEGROK_CSS_ID)) return;
