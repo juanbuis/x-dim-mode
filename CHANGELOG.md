@@ -7,6 +7,7 @@
 - **New:** the update screen has a switch to stop it opening after updates, and it now opens in a background tab instead of taking over the window.
 - **Fixed:** "Classic bird logo" missed X's new logo in the top-left corner. The bird is back there.
 - **Fixed:** "Tweet, not Post" now also covers a post's own page: the heading, "Tweet your reply" and the "Create tweet" window.
+- **Fixed:** "Classic font", "Classic image grid" and "Hide Grok" did nothing while you were logged out of X. They work there now.
 - **Fixed:** "Hide Grok" also hides the "Edit image" button on photos, and the Grok button on posts for accounts X hasn't moved to its new design yet.
 
 ## 2.0.0

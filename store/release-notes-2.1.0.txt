@@ -6,6 +6,7 @@ New
 Fixed
 • Classic bird logo works with X's new logo in the top-left corner.
 • "Tweet, not Post" also covers a post's own page: the heading, the reply box and the compose window.
+• Classic font, Classic image grid and Hide Grok now work while logged out of X.
 • Hide Grok also hides "Edit image" on photos, and the Grok button on posts for accounts still on X's older design.
 
 Something broken? There's a "Report a problem" link in Extras.

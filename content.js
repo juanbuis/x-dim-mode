@@ -1909,6 +1909,19 @@ function activateLightsOut() {
 let _enabled = false;
 let observer;
 
+function restoreExtraClasses() {
+  const html = document.documentElement.classList;
+  for (const [on, cls] of [
+    [_oldFont, OLDFONT_CLASS],
+    [_imageGrid, IMAGEGRID_CLASS],
+    [_hideGrok, HIDEGROK_CLASS],
+    [_hidePremium, HIDEPREMIUM_CLASS],
+    [_hideDiscover, HIDEDISCOVER_CLASS],
+  ]) {
+    if (on && !html.contains(cls)) html.add(cls);
+  }
+}
+
 function startObserver() {
   if (observer) return;
   observer = new MutationObserver((mutations) => {
@@ -1921,6 +1934,11 @@ function startObserver() {
           isXDark() !== false) {
         applyDim();
       }
+      // Logged-out X rewrites <html class> while it hydrates, which drops the
+      // Extras' classes too (their CSS stays injected but matches nothing).
+      // Put back the ones that are on; they are layout choices, not tied to
+      // X's theme, so no dark check.
+      restoreExtraClasses();
       // Scan newly added nodes for black backgrounds; re-check elements whose
       // class/style changed after insertion (late-applied dark backgrounds)
       if (_enabled && document.documentElement.classList.contains(DIM_CLASS)) {
