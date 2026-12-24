@@ -968,10 +968,13 @@ function ensureHideDiscoverCSS() {
 }
 
 function cutDiscover() {
-  const onPost = /\/status\/\d+/.test(location.pathname);
+  // Keyed on the post, not the full path: opening a photo (/status/1/photo/1)
+  // keeps the same conversation behind the modal, and its cut.
+  const post = (location.pathname.match(/\/status\/\d+/) || [""])[0];
+  const onPost = !!post;
   // A list kept across a navigation must not carry the last post's cut.
   for (const ul of document.querySelectorAll(`[${DISCOVER_CUT_ATTR}]`)) {
-    if (ul.getAttribute(DISCOVER_CUT_ATTR) !== location.pathname) {
+    if (ul.getAttribute(DISCOVER_CUT_ATTR) !== post) {
       ul.removeAttribute(DISCOVER_CUT_ATTR);
       ul.style.removeProperty("--xdm-discover-cut");
     }
@@ -995,7 +998,7 @@ function cutDiscover() {
   for (const [ul, cut] of cuts) {
     const value = `${cut}px`;
     if (ul.style.getPropertyValue("--xdm-discover-cut") !== value) ul.style.setProperty("--xdm-discover-cut", value);
-    if (ul.getAttribute(DISCOVER_CUT_ATTR) !== location.pathname) ul.setAttribute(DISCOVER_CUT_ATTR, location.pathname);
+    if (ul.getAttribute(DISCOVER_CUT_ATTR) !== post) ul.setAttribute(DISCOVER_CUT_ATTR, post);
   }
 }
 
