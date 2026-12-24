@@ -23,12 +23,12 @@ submitted**.
       Discover cut, Tweet wording on the post page, bird, Hide Grok
 - [x] Firefox 162, logged out, built zip: all Extras classes survive X's
       hydration (they didn't before; fixed in this release)
-- [ ] **Chrome, new layout, logged in, built zip** (`~/Downloads/x-dim-mode-2.1.0-unpacked`
-      is loaded in Juan's Chrome but holds an older build: reload it from a
-      fresh unzip first). Check Hide Premium promos, Hide Discover more under a
-      post with replies, Hide Grok, bird, Tweet wording. This also re-checks
-      the new layout after the older-layout fixes (Discover now skips items
-      holding a post; Premium leaves nav links alone).
+- [ ] **Chrome, new layout, logged in, built zip**: `~/Downloads/x-dim-mode-2.1.0-unpacked`
+      holds the latest build (refreshed 2026-12-25); click reload on it in
+      chrome://extensions. Check Hide Premium promos, Hide Discover more under
+      a post with replies, Hide Grok, bird, Tweet wording. This also re-checks
+      the new layout after tonight's changes (Discover writes one cut per
+      list; Premium leaves nav links alone).
 - [ ] Free account on the **new** layout has never been tested: the Premium
       nav item must stay (it belongs to the Sidebar items Extra)
 
