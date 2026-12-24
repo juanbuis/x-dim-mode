@@ -1,4 +1,50 @@
-# Ship checklist — 2.0.0
+# Ship checklist — 2.1.0
+
+Live everywhere: **2.0.0** (Chrome Web Store via `cws-publish status` and the
+AMO API, checked 2026-12-24, nothing pending). 2.1.0 is prepared and **not
+submitted**.
+
+## Packages (rebuilt 2026-12-25 after the last fix)
+
+- `~/Downloads/x-dim-mode-2.1.0.zip` — Chrome Web Store, Edge
+- `~/Downloads/x-dim-mode-firefox-2.1.0.zip` — AMO (desktop + Android)
+- 43 files, no new files since 2.0.0. `addons-linter`: 0 errors, 0 warnings,
+  0 notices. All ten locales carry every English key. Extras labels measured
+  in all ten locales at the page's real width: tightest is French "Copy link
+  first" with 9px to spare.
+- Version restated in: `manifest.json`, `CHANGELOG.md`,
+  `store/release-notes-2.1.0.txt`, store listings and `cws-descriptions/`,
+  the site's changelog (branch `release-2.1.0` in x-dim-mode-site, not
+  deployed). Safari `MARKETING_VERSION` is Juan's (uncommitted pbxproj).
+
+## Before submitting
+
+- [x] Firefox 162, older X layout (free account), built zip: Premium card,
+      Discover cut, Tweet wording on the post page, bird, Hide Grok
+- [x] Firefox 162, logged out, built zip: all Extras classes survive X's
+      hydration (they didn't before; fixed in this release)
+- [ ] **Chrome, new layout, logged in, built zip** (`~/Downloads/x-dim-mode-2.1.0-unpacked`
+      is loaded in Juan's Chrome but holds an older build: reload it from a
+      fresh unzip first). Check Hide Premium promos, Hide Discover more under a
+      post with replies, Hide Grok, bird, Tweet wording. This also re-checks
+      the new layout after the older-layout fixes (Discover now skips items
+      holding a post; Premium leaves nav links alone).
+- [ ] Free account on the **new** layout has never been tested: the Premium
+      nav item must stay (it belongs to the Sidebar items Extra)
+
+## Submitting (only on "submit")
+
+- [ ] Chrome: `cws-publish cplloghlcgkjkogmbehmkhlleopnfogc ~/Downloads/x-dim-mode-2.1.0.zip`
+- [ ] AMO: upload the Firefox zip; release notes from
+      `store/release-notes-2.1.0.txt`, reviewer note from `store/amo-listing.md`
+      (check the mislabelled textareas by field name)
+- [ ] CWS listing: paste `store/chrome-listing.md` and the ten
+      `store/cws-descriptions/` (two new Extras lines each). Never the short
+      description.
+- [ ] After approval: deploy the site branch, remove the unpacked copy from
+      Chrome and re-enable the store one
+
+# Ship checklist — 2.0.0 (shipped 2026-11-29)
 
 Live everywhere: **1.8.4** (Chrome Web Store and AMO checked 2026-11-25, nothing
 pending). 2.0.0 is prepared and **not submitted**.
