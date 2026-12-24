@@ -884,7 +884,7 @@ function ensureHidePremiumCSS() {
   const style = document.createElement("style");
   style.id = HIDEPREMIUM_CSS_ID;
   style.textContent = `
-    html.${HIDEPREMIUM_CLASS} :is(${PREMIUM_LINK}),
+    html.${HIDEPREMIUM_CLASS} :is(${PREMIUM_LINK}):not(:is(nav, header) *),
     html.${HIDEPREMIUM_CLASS} [${PREMIUM_CARD_ATTR}] {
       display: none !important;
     }
@@ -893,7 +893,15 @@ function ensureHidePremiumCSS() {
 }
 
 function markPremiumCards() {
+  // React reuses wrappers: a mark whose card no longer holds a sign-up link
+  // would hide whatever module moved in.
+  for (const m of document.querySelectorAll(`[${PREMIUM_CARD_ATTR}]`)) {
+    if (!m.querySelector(PREMIUM_LINK)) m.removeAttribute(PREMIUM_CARD_ATTR);
+  }
   for (const a of document.querySelectorAll(PREMIUM_LINK)) {
+    // A free account's Premium nav item is this same link; it belongs to the
+    // Sidebar items Extra, and climbing from it would take the whole sidebar.
+    if (a.closest(`nav, header, [${PREMIUM_CARD_ATTR}]`)) continue;
     // The legacy UI wraps each card in its own <aside>; the redesign's <aside>
     // is the whole column. sidebarColumn first keeps the legacy climb going.
     const column = a.closest('[data-testid="sidebarColumn"]') || a.closest("aside");
@@ -969,12 +977,22 @@ function cutDiscover() {
     }
   }
   if (!onPost) return;
+  // One cut per list, at its first heading. Writing per heading made two
+  // headings in one list overwrite each other every frame (each style write
+  // wakes the observer, which queues the next pass) and cut at the later one.
+  const cuts = new Map();
   for (const h of document.querySelectorAll(`main :is(${DISCOVER_ITEM}) h2`)) {
     if (h.closest(".sr-only, [role='article']") || !h.getClientRects().length) continue;
     const li = h.closest(DISCOVER_ITEM);
     const ul = li.parentElement;
     if (!ul) continue;
+    // The redesign has no role="article": a heading inside a post (or the
+    // focal post itself) would cut the replies. The heading row holds no post.
+    if (li.querySelector('time, a[href*="/status/"]')) continue;
     const cut = Math.max(0, Math.round(li.getBoundingClientRect().top - ul.getBoundingClientRect().top));
+    if (!cuts.has(ul) || cut < cuts.get(ul)) cuts.set(ul, cut);
+  }
+  for (const [ul, cut] of cuts) {
     const value = `${cut}px`;
     if (ul.style.getPropertyValue("--xdm-discover-cut") !== value) ul.style.setProperty("--xdm-discover-cut", value);
     if (ul.getAttribute(DISCOVER_CUT_ATTR) !== location.pathname) ul.setAttribute(DISCOVER_CUT_ATTR, location.pathname);
