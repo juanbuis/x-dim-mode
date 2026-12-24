@@ -985,13 +985,13 @@ function cutDiscover() {
   // wakes the observer, which queues the next pass) and cut at the later one.
   const cuts = new Map();
   for (const h of document.querySelectorAll(`main :is(${DISCOVER_ITEM}) h2`)) {
+    // Posts keep role="article" on both layouts, so a heading inside a post
+    // is skipped here. The item itself can't be tested for a post: on the
+    // redesign the heading shares its <li> with the first suggested post.
     if (h.closest(".sr-only, [role='article']") || !h.getClientRects().length) continue;
     const li = h.closest(DISCOVER_ITEM);
     const ul = li.parentElement;
     if (!ul) continue;
-    // The redesign has no role="article": a heading inside a post (or the
-    // focal post itself) would cut the replies. The heading row holds no post.
-    if (li.querySelector('time, a[href*="/status/"]')) continue;
     const cut = Math.max(0, Math.round(li.getBoundingClientRect().top - ul.getBoundingClientRect().top));
     if (!cuts.has(ul) || cut < cuts.get(ul)) cuts.set(ul, cut);
   }
